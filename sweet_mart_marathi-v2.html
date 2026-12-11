@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#24150f">
+  <meta name="description" content="स्वीट मार्ट — ताजे केक, शुद्ध तुपातील पारंपरिक मिठाई आणि खमंग बेकरी पदार्थ.">
+  <title>स्वीट मार्ट | केक, मिठाई आणि बेकरी</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Rozha One (classic Marathi calligraphy display) + Tiro Devanagari Marathi + Hind (cleanest Devanagari conjuncts without halant breaks) -->
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Rozha+One&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#24150f;
+      --brown:#57372a;
+      --cream:#fbf6ef;
+      --paper:#fffdf9;
+      --gold:#c89b5b;
+      --gold-dark:#9e733b;
+      --muted:#736155;
+      --line:#eadfd2;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:"Hind","Tiro Devanagari Marathi",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    img{max-width:100%;display:block}
+
+    .announcement{background:var(--ink);color:#f8e9d4;text-align:center;padding:10px 14px;font-size:13px;letter-spacing:.5px;font-weight:500}
+
+    header{height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:rgba(255,253,249,.95);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(12px)}
+    .brand{font-family:"Rozha One",serif;font-size:32px;font-weight:400;line-height:1.05;color:var(--ink)}
+    .brand span{color:var(--gold-dark)}
+    .brand small{display:block;font:600 11.5px "Hind",sans-serif;letter-spacing:1px;color:var(--muted);margin-top:2px}
+
+    nav{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:600;color:#5a4538}
+    nav a:hover{color:var(--gold-dark)}
+
+    .nav-cta,.btn{background:var(--ink);color:#fff;padding:13px 22px;border-radius:4px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--ink);transition:all .22s ease;cursor:pointer}
+    .nav-cta:hover,.btn:hover{background:var(--gold);border-color:var(--gold);color:#20130e;transform:translateY(-1px)}
+    .btn svg,.nav-cta svg,.btn img{width:17px;height:17px;flex-shrink:0;object-fit:contain}
+
+    .hero{min-height:560px;display:grid;grid-template-columns:1fr 1fr;background:#24150f;color:#fff;overflow:hidden;position:relative}
+    .hero-copy{padding:80px 7vw 76px 14%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;z-index:2}
+    .eyebrow{color:#dfb97b;font-size:13.5px;letter-spacing:.6px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+    h1,h2,.brand{font-family:"Rozha One",serif;font-weight:400}
+    h1{font-size:clamp(42px,4.8vw,66px);line-height:1.14;margin:16px 0 20px;color:#fff}
+    h1 em{font-style:normal;color:#e5c38b}
+    .hero-copy p{color:#e5d7cb;line-height:1.8;font-size:16px;max-width:440px;margin:0 0 30px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn.gold{background:var(--gold);border-color:var(--gold);color:#24150f}
+    .btn.gold:hover{background:#d9ae6e;border-color:#d9ae6e}
+    .btn.outline{background:transparent;border-color:#8c715e;color:#fff}
+    .btn.outline:hover{background:#fff;border-color:#fff;color:var(--ink)}
+
+    .hero-photo{position:relative;min-height:560px;overflow:hidden;background:#3a2319}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+    .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(36,21,15,.48) 0%,rgba(36,21,15,.08) 45%,transparent 100%)}
+
+    .trust{display:grid;grid-template-columns:repeat(3,1fr);background:#f1e7da;padding:24px 9%;text-align:center;gap:15px;border-bottom:1px solid var(--line)}
+    .trust strong{display:block;font-family:"Rozha One",serif;font-size:23px;font-weight:400;color:var(--ink)}
+    .trust span{font-size:13.5px;color:var(--muted);margin-top:2px;display:block}
+
+    section{padding:82px 8%;position:relative}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 38px;position:relative}
+    .section-head .eyebrow{color:var(--gold-dark);justify-content:center}
+    .section-head h2{font-size:clamp(34px,4vw,48px);margin:10px 0 12px;line-height:1.16}
+    .section-head p{font-size:15.5px;line-height:1.75;color:var(--muted);margin:0}
+
+    .wheat-corner{position:absolute;width:68px;height:110px;color:var(--gold);opacity:.38;pointer-events:none}
+    .wheat-left{left:3%;top:42px;transform:rotate(-14deg)}
+    .wheat-right{right:3%;top:42px;transform:scaleX(-1) rotate(-14deg)}
+
+    .filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 34px}
+    .filter{border:1px solid #dccbb8;background:var(--paper);padding:10px 22px;border-radius:30px;color:#5e4a3d;font-size:14.5px;font-weight:600;cursor:pointer;transition:.2s}
+    .filter.active,.filter:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1140px;margin:auto}
+    .item{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+    .item:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(36,21,15,.08)}
+    .item-img-wrap{width:100%;height:225px;background:#efe4d6;overflow:hidden}
+    .item img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+    .item:hover img{transform:scale(1.04)}
+    .item-info{padding:18px 20px 22px}
+    .item-info .tag{font-size:12px;color:var(--gold-dark);font-weight:700}
+    .item-info h3{font-family:"Tiro Devanagari Marathi","Hind",serif;font-size:21px;font-weight:700;margin:6px 0 8px;color:var(--ink);line-height:1.35}
+    .item-info p{font-size:14.5px;line-height:1.65;color:var(--muted);margin:0}
+
+    .story{background:#f1e7da;display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .story-img{height:430px;border-radius:6px;overflow:hidden;box-shadow:0 16px 36px rgba(36,21,15,.1);background:#e3d4c2}
+    .story-img img{width:100%;height:100%;object-fit:cover}
+    .story-copy h2{font-size:42px;line-height:1.16;margin:14px 0}
+    .story-copy p{font-size:15.5px;line-height:1.85;color:#635044;max-width:490px}
+    .story-points{display:flex;gap:28px;margin-top:28px;padding-top:22px;border-top:1px solid #dfd0be}
+    .story-points strong{font:400 24px "Rozha One",serif;display:block;color:var(--ink)}
+    .story-points span{font-size:13px;color:var(--muted)}
+
+    .visit{background:#24150f;color:#fff;display:grid;grid-template-columns:1.1fr .9fr;gap:7%;align-items:center}
+    .visit h2{font-size:42px;margin:12px 0;line-height:1.16}
+    .visit p{color:#d8c8bb;font-size:15.5px;line-height:1.8}
+    .details{display:grid;gap:18px;margin:26px 0}
+    .detail{display:flex;gap:14px;align-items:flex-start}
+    .detail-icon{width:38px;height:38px;border:1px solid #755c4b;display:grid;place-items:center;color:#d8b982;border-radius:50%;flex-shrink:0;background:rgba(216,185,130,.07)}
+    .detail-icon svg{width:17px;height:17px}
+    .detail b{font-size:15px;display:block;margin-bottom:3px;color:#fff}
+    .detail span{font-size:14.5px;color:#d8c8bb}
+
+    .social-card{border:1px solid #6b5241;background:rgba(255,255,255,.03);border-radius:6px;padding:34px;position:relative;overflow:hidden}
+    .social-badge{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;margin-bottom:16px}
+    .social-badge img{width:28px;height:28px;object-fit:contain}
+    .social-card .eyebrow{font-size:12.5px}
+    .social-card h3{font-family:"Rozha One",serif;font-weight:400;font-size:30px;margin:10px 0;line-height:1.2}
+    .social-card p{font-size:15px;margin:0 0 20px}
+
+    footer{background:#190e0a;color:#bca99a;padding:28px 8%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px}
+    footer strong{color:#fff;font-family:"Rozha One",serif;font-weight:400;font-size:23px}
+
+    .float-actions{position:fixed;right:20px;bottom:20px;z-index:40;display:grid;gap:12px}
+    .float-actions a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:transform .2s}
+    .float-actions a:hover{transform:scale(1.07)}
+    .float-actions svg{width:24px;height:24px}
+    .wa{background:#25D366}
+    .call{background:#3a271e;border:1px solid #6c5142}
+
+    @media(max-width:860px){
+      header{height:70px;padding:0 5%}
+      nav{gap:13px}
+      nav a:not(.nav-cta){display:none}
+      .hero{grid-template-columns:1fr}
+      .hero-copy{padding:54px 7% 58px;grid-row:2}
+      .hero-photo{min-height:320px;grid-row:1}
+      .menu-grid{grid-template-columns:repeat(2,1fr)}
+      section{padding:64px 6%}
+      .story,.visit{grid-template-columns:1fr}
+      .story-img{height:310px}
+      .wheat-corner{width:48px;height:80px;opacity:.28}
+    }
+    @media(max-width:520px){
+      .brand{font-size:26px}
+      .nav-cta{padding:10px 14px;font-size:12.5px}
+      .hero-photo{min-height:250px}
+      .hero h1{font-size:38px}
+      .trust{grid-template-columns:1fr;gap:14px}
+      .trust div{border-bottom:1px solid #dfd0bf;padding-bottom:12px}
+      .trust div:last-child{border:0;padding:0}
+      .menu-grid{grid-template-columns:1fr;max-width:400px}
+      .story-points{gap:16px}
+      footer{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">ताजे बेकरी पदार्थ · शुद्ध तुपातील मिठाई · आपुलकीची चव</div>
+
+  <header>
+    <a class="brand" href="#home">स्वीट <span>मार्ट.</span><small>केक · मिठाई · बेकरी</small></a>
+    <nav>
+      <a href="#home">मुख्य पान</a>
+      <a href="#menu">आमचा मेनू</a>
+      <a href="#about">आमची ओळख</a>
+      <a href="#visit">संपर्क</a>
+      <a class="nav-cta" href="#visit">संपर्क साधा</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" style="padding:0">
+      <div class="hero-copy">
+        <div class="eyebrow">प्रत्येक आनंदाच्या क्षणासाठी खास गोडवा</div>
+        <h1>प्रत्येक क्षण<br><em>अधिक गोड बनवा.</em></h1>
+        <p>वाढदिवसाचे आकर्षक केक, शुद्ध तुपातील अस्सल भारतीय मिठाई आणि रोजचे ताजे बेकरी पदार्थ — आपुलकीने बनवलेली खास चव.</p>
+        <div class="hero-actions">
+          <a class="btn gold" href="#menu">आमचा मेनू पहा</a>
+          <a class="btn outline" href="#visit">दुकानाशी संपर्क साधा</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80" alt="चॉकलेट सेलिब्रेशन केक" fetchpriority="high">
+      </div>
+    </section>
+
+    <div class="trust">
+      <div><strong>आपुलकीने बनवलेले</strong><span>शुद्ध साहित्य आणि रोजचा ताजेपणा</span></div>
+      <div><strong>प्रत्येक सणासाठी</strong><span>सण-उत्सव · वाढदिवस · भेटवस्तू</span></div>
+      <div><strong>गोड आठवणी</strong><span>प्रत्येक आवडीसाठी खास पदार्थ</span></div>
+    </div>
+
+    <section id="menu">
+      <svg class="wheat-corner wheat-left" viewBox="0 0 64 120" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M32 115V15"/>
+        <ellipse cx="24" cy="24" rx="5" ry="9" transform="rotate(-30 24 24)"/>
+        <ellipse cx="40" cy="24" rx="5" ry="9" transform="rotate(30 40 24)"/>
+        <ellipse cx="23" cy="42" rx="5" ry="9" transform="rotate(-30 23 42)"/>
+        <ellipse cx="41" cy="42" rx="5" ry="9" transform="rotate(30 41 42)"/>
+        <ellipse cx="23" cy="60" rx="5" ry="9" transform="rotate(-30 23 60)"/>
+        <ellipse cx="41" cy="60" rx="5" ry="9" transform="rotate(30 41 60)"/>
+        <ellipse cx="24" cy="78" rx="5" ry="9" transform="rotate(-30 24 78)"/>
+        <ellipse cx="40" cy="78" rx="5" ry="9" transform="rotate(30 40 78)"/>
+      </svg>
+      <svg class="wheat-corner wheat-right" viewBox="0 0 64 120" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M32 115V15"/>
+        <ellipse cx="24" cy="24" rx="5" ry="9" transform="rotate(-30 24 24)"/>
+        <ellipse cx="40" cy="24" rx="5" ry="9" transform="rotate(30 40 24)"/>
+        <ellipse cx="23" cy="42" rx="5" ry="9" transform="rotate(-30 23 42)"/>
+        <ellipse cx="41" cy="42" rx="5" ry="9" transform="rotate(30 41 42)"/>
+        <ellipse cx="23" cy="60" rx="5" ry="9" transform="rotate(-30 23 60)"/>
+        <ellipse cx="41" cy="60" rx="5" ry="9" transform="rotate(30 41 60)"/>
+        <ellipse cx="24" cy="78" rx="5" ry="9" transform="rotate(-30 24 78)"/>
+        <ellipse cx="40" cy="78" rx="5" ry="9" transform="rotate(30 40 78)"/>
+      </svg>
+
+      <div class="section-head">
+        <div class="eyebrow">स्वीट मार्टची खासियत</div>
+        <h2>प्रत्येक आवडीसाठी खास गोडवा</h2>
+        <p>आमचे ताजे केक, पारंपरिक भारतीय मिठाई आणि खमंग बेकरी पदार्थ पहा. आजच्या ताज्या पदार्थांसाठी व ऑर्डरसाठी संपर्क साधा.</p>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="मेनू प्रकार">
+        <button class="filter active" data-filter="all">सर्व पदार्थ</button>
+        <button class="filter" data-filter="cakes">केक</button>
+        <button class="filter" data-filter="mithai">मिठाई</button>
+        <button class="filter" data-filter="bakery">बेकरी</button>
+      </div>
+
+      <div class="menu-grid">
+        <article class="item" data-category="cakes">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=700&q=80" alt="चॉकलेट ट्रफल केक" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">सर्वांचा आवडता</span>
+            <h3>चॉकलेट ट्रफल केक</h3>
+            <p>प्रत्येक आनंदाचा क्षण खास बनवणारा समृद्ध आणि मऊ चॉकलेट केक.</p>
+          </div>
+        </article>
+
+        <article class="item" data-category="cakes">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80" alt="फ्रेश फ्रूट केक" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">ताजा आणि हलका</span>
+            <h3>फ्रेश फ्रूट केक</h3>
+            <p>ताज्या फळांची चव आणि हलक्या क्रीमचा सुंदर संगम असलेला केक.</p>
+          </div>
+        </article>
+
+        <article class="item" data-category="cakes">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=700&q=80" alt="स्पेशल डिझायनर केक" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">खास ऑर्डरनुसार</span>
+            <h3>स्पेशल प्रसंग केक</h3>
+            <p>वाढदिवस आणि लग्नसमारंभासाठी तुमच्या पसंतीनुसार बनवलेले आकर्षक केक.</p>
+          </div>
+        </article>
+
+        <article class="item" data-category="mithai">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1589119908995-c6837fa14848?auto=format&fit=crop&w=700&q=80" alt="गरमागरम केशर जिलबी" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">गरमागरम आणि कुरकुरीत</span>
+            <h3>केशर जिलबी</h3>
+            <p>केशरी पाकात मुरलेली कुरकुरीत आणि रसाळ जिलबी — सकाळच्या नाश्त्याची शान.</p>
+          </div>
+        </article>
+
+        <article class="item" data-category="mithai">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=700&q=80" alt="काजू कतली आणि मलाई पेढा" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">पारंपरिक गोडवा</span>
+            <h3>काजू कतली आणि पेढा</h3>
+            <p>निवडक काजूची कतली आणि शुद्ध खव्यापासून बनवलेले मऊ मलाई पेढे.</p>
+          </div>
+        </article>
+
+        <article class="item" data-category="mithai">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1605197580139-9c4b6f0f6f9a?auto=format&fit=crop&w=700&q=80" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=700&q=80';" alt="शुद्ध तुपातील मोतीचूर लाडू" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">सणासुदीची खासियत</span>
+            <h3>मोतीचूर लाडू</h3>
+            <p>शुद्ध साजूक तुपातील जिभेवर विरघळणारे आणि सुवासिक मोतीचूर लाडू.</p>
+          </div>
+        </article>
+
+        <article class="item" data-category="mithai">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80" alt="मिक्स मिठाई बॉक्स" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">भेट देण्यासाठी उत्तम</span>
+            <h3>स्पेशल मिक्स मिठाई</h3>
+            <p>काजू कतली, पेढा आणि निवडक पारंपरिक मिठाईचा खास बॉक्स.</p>
+          </div>
+        </article>
+
+        <article class="item" data-category="bakery">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80" alt="खमंग व्हेज पफ आणि खारी" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">खमंग आणि कुरकुरीत</span>
+            <h3>मसाला पफ आणि खारी</h3>
+            <p>चहासोबत आस्वाद घेण्यासाठी ताजे, खुसखुशीत मसाला पफ आणि खारी.</p>
+          </div>
+        </article>
+
+        <article class="item" data-category="bakery">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80" alt="ताजा मिल्क ब्रेड आणि पाव" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">रोज सकाळी ताजा</span>
+            <h3>ताजा ब्रेड आणि लादी पाव</h3>
+            <p>रोज सकाळी भट्टीमधून निघालेला मऊ आणि ताजा मिल्क ब्रेड व पाव.</p>
+          </div>
+        </article>
+
+        <article class="item" data-category="bakery">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=700&q=80" alt="बेकरी बटर आणि जिरा बिस्किटे" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">चहाची सोबत</span>
+            <h3>बेकरी बिस्किटे आणि नानकटाई</h3>
+            <p>संध्याकाळच्या चहाची मजा वाढवणारी खुसखुशीत बटर आणि जिरा बिस्किटे.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="story" id="about">
+      <div class="story-img">
+        <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=800&q=80" alt="स्वीट मार्ट बेकरी" loading="lazy">
+      </div>
+      <div class="story-copy">
+        <div class="eyebrow">स्वीट मार्टची परंपरा</div>
+        <h2>उत्तम चव.<br>आनंदाचे क्षण.</h2>
+        <p>आपल्याकडे प्रत्येक शुभ कार्याची सुरुवात गोडाने होते. वाढदिवसाचा केक असो, रविवारच्या सकाळची गरम जिलबी असो किंवा सणासुदीचा मिठाई बॉक्स — स्वीट मार्ट नेहमीच तुमच्या आनंदात सहभागी आहे.</p>
+        <p>आमच्या दुकानाला नक्की भेट द्या आणि ताज्या पदार्थांचा व खास केक ऑर्डरचा आस्वाद घ्या.</p>
+        <div class="story-points">
+          <div><strong>ताजेपणा</strong><span>रोजची ताजी निर्मिती</span></div>
+          <div><strong>शुद्धता</strong><span>उत्तम दर्जाचे साहित्य</span></div>
+          <div><strong>विश्वास</strong><span>आपुलकीची सेवा</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div>
+        <div class="eyebrow">आम्ही तुमच्या सेवेत आहोत</div>
+        <h2>तुमचा पुढील क्षण<br>अधिक गोड करूया.</h2>
+        <p>आज कोणती मिठाई ताजी आहे हे जाणून घ्यायचे आहे का किंवा केकची ऑर्डर द्यायची आहे? आम्हाला थेट कॉल किंवा मेसेज करा.</p>
+        <div class="details">
+          <div class="detail">
+            <div class="detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div><b>आमचा पत्ता</b><span>मेन मार्केट रोड, सिटी चौकाजवळ</span></div>
+          </div>
+          <div class="detail">
+            <div class="detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div><b>संपर्क क्रमांक</b><span>+91 98765 43210</span></div>
+          </div>
+          <div class="detail">
+            <div class="detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div><b>दुकानाची वेळ</b><span>सकाळी ८:०० ते रात्री १०:०० (दररोज सुरू)</span></div>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn gold" href="https://wa.me/919876543210?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%20%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A5%80%E0%A4%9F%20%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%9F%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%91%E0%A4%B0%E0%A5%8D%E0%A4%A1%E0%A4%B0%E0%A4%AC%E0%A4%BE%E0%A4%AC%E0%A4%A4%20%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A4%B5%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.273c-.246.693-1.428 1.326-1.984 1.409-.513.077-1.163.109-1.877-.118-.434-.138-.991-.323-1.703-.631-2.996-1.294-4.953-4.311-5.103-4.511-.149-.2-1.218-1.621-1.218-3.092 0-1.471.771-2.194 1.045-2.493.274-.299.598-.374.797-.374.199 0 .399.002.573.01.184.009.43-.07.673.513.249.598.847 2.069.922 2.219.075.15.125.324.025.524-.1.199-.15.324-.299.498-.15.175-.314.39-.449.524-.149.149-.305.311-.131.61.174.299.774 1.277 1.662 2.069 1.142 1.018 2.104 1.334 2.403 1.483.299.15.474.125.648-.075.175-.199.748-.872.947-1.171.2-.299.399-.249.673-.15.274.1 1.744.822 2.043.972.299.15.498.224.573.349.075.125.075.723-.171 1.416z"/></svg>
+            मेसेज करा
+          </a>
+          <a class="btn outline" href="tel:+919876543210">आत्ता कॉल करा</a>
+        </div>
+      </div>
+
+      <div class="social-card">
+        <div class="social-badge" aria-hidden="true">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Instagram_icon.png/240px-Instagram_icon.png" alt="इंस्टाग्राम लोगो">
+        </div>
+        <div class="eyebrow">नवीन अपडेट्ससाठी जोडलेले रहा</div>
+        <h3>इंस्टाग्रामवर फॉलो करा.</h3>
+        <p>स्वीट मार्टमधील रोजचे ताजे पदार्थ, नवनवीन केक डिझाइन्स आणि सणासुदीच्या खास ऑफर्स पाहण्यासाठी जोडले जा.</p>
+        <a class="btn gold" href="https://www.instagram.com/vishwadip_tayade__19?gwpx=Z292OWEyZ2gwZjJj" target="_blank" rel="noopener">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Instagram_icon.png/240px-Instagram_icon.png" alt="" aria-hidden="true">
+          इंस्टाग्राम पेज पहा
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>स्वीट मार्ट.</strong><br>केक · मिठाई · बेकरी</div>
+    <div>गोड क्षणांसाठी खास निर्मिती. © <span id="year"></span> स्वीट मार्ट</div>
+    <div><a href="#home">वर जा ↑</a></div>
+  </footer>
+
+  <div class="float-actions">
+    <a class="wa" href="https://wa.me/919876543210?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%20%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A5%80%E0%A4%9F%20%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%9F" target="_blank" rel="noopener" aria-label="मेसेज करा">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.273c-.246.693-1.428 1.326-1.984 1.409-.513.077-1.163.109-1.877-.118-.434-.138-.991-.323-1.703-.631-2.996-1.294-4.953-4.311-5.103-4.511-.149-.2-1.218-1.621-1.218-3.092 0-1.471.771-2.194 1.045-2.493.274-.299.598-.374.797-.374.199 0 .399.002.573.01.184.009.43-.07.673.513.249.598.847 2.069.922 2.219.075.15.125.324.025.524-.1.199-.15.324-.299.498-.15.175-.314.39-.449.524-.149.149-.305.311-.131.61.174.299.774 1.277 1.662 2.069 1.142 1.018 2.104 1.334 2.403 1.483.299.15.474.125.648-.075.175-.199.748-.872.947-1.171.2-.299.399-.249.673-.15.274.1 1.744.822 2.043.972.299.15.498.224.573.349.075.125.075.723-.171 1.416z"/></svg>
+    </a>
+    <a class="call" href="tel:+919876543210" aria-label="कॉल करा">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+  </div>
+
+  <script>
+    const filters = document.querySelectorAll('.filter');
+    const items = document.querySelectorAll('.item');
+    filters.forEach(button => button.addEventListener('click', () => {
+      filters.forEach(x => x.classList.remove('active'));
+      button.classList.add('active');
+      const selected = button.dataset.filter;
+      items.forEach(item => {
+        item.style.display = (selected === 'all' || item.dataset.category === selected) ? '' : 'none';
+      });
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
