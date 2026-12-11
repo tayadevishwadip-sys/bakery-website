@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#24150f">
+  <meta name="description" content="Sweet Mart — handcrafted cakes, traditional mithai and fresh bakery favourites.">
+  <title>Sweet Mart | Cakes, Mithai &amp; Bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#24150f;
+      --brown:#57372a;
+      --cream:#fbf6ef;
+      --paper:#fffdf9;
+      --gold:#c89b5b;
+      --gold-dark:#a47a43;
+      --muted:#78675b;
+      --line:#eadfd2;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    img{max-width:100%;display:block}
+
+    .announcement{background:var(--ink);color:#f8e9d4;text-align:center;padding:10px 14px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:500}
+
+    header{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:rgba(255,253,249,.95);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(12px)}
+    .brand{font-family:"Playfair Display",serif;font-size:27px;font-weight:700;letter-spacing:-.5px;line-height:1.05}
+    .brand span{color:var(--gold)}
+    .brand small{display:block;font:600 9px "DM Sans",sans-serif;letter-spacing:2.8px;text-transform:uppercase;color:var(--muted);margin-top:3px}
+
+    nav{display:flex;gap:28px;align-items:center;font-size:13px;font-weight:600;color:#604b3e}
+    nav a:hover{color:var(--gold-dark)}
+
+    .nav-cta,.btn{background:var(--ink);color:#fff;padding:13px 22px;border-radius:4px;font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--ink);transition:all .22s ease;cursor:pointer}
+    .nav-cta:hover,.btn:hover{background:var(--gold);border-color:var(--gold);color:#20130e;transform:translateY(-1px)}
+    .btn svg,.nav-cta svg,.btn img{width:17px;height:17px;flex-shrink:0;object-fit:contain}
+
+    .hero{min-height:560px;display:grid;grid-template-columns:1fr 1fr;background:#24150f;color:#fff;overflow:hidden;position:relative}
+    .hero-copy{padding:84px 7vw 80px 14%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;z-index:2}
+    .eyebrow{color:#d8b982;font-size:10.5px;letter-spacing:2.8px;text-transform:uppercase;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+    h1,h2,h3{font-family:"Playfair Display",serif}
+    h1{font-size:clamp(42px,4.8vw,66px);line-height:1.06;font-weight:500;letter-spacing:-1.2px;margin:18px 0 20px}
+    .hero-copy p{color:#e0d1c4;line-height:1.75;font-size:14.5px;max-width:430px;margin:0 0 30px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn.gold{background:var(--gold);border-color:var(--gold);color:#24150f}
+    .btn.gold:hover{background:#d9ae6e;border-color:#d9ae6e}
+    .btn.outline{background:transparent;border-color:#8c715e;color:#fff}
+    .btn.outline:hover{background:#fff;border-color:#fff;color:var(--ink)}
+
+    .hero-photo{position:relative;min-height:560px;overflow:hidden;background:#3a2319}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+    .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(36,21,15,.45) 0%,rgba(36,21,15,.08) 45%,transparent 100%)}
+
+    .trust{display:grid;grid-template-columns:repeat(3,1fr);background:#f1e7da;padding:24px 9%;text-align:center;gap:15px;border-bottom:1px solid var(--line)}
+    .trust strong{display:block;font-family:"Playfair Display",serif;font-size:18px;font-weight:600;color:var(--ink)}
+    .trust span{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-top:3px;display:block}
+
+    section{padding:84px 8%;position:relative}
+    .section-head{text-align:center;max-width:640px;margin:0 auto 40px;position:relative}
+    .section-head .eyebrow{color:var(--gold-dark);justify-content:center}
+    .section-head h2{font-size:clamp(32px,3.8vw,46px);font-weight:500;margin:10px 0 12px;line-height:1.12}
+    .section-head p{font-size:14px;line-height:1.75;color:var(--muted);margin:0}
+
+    .wheat-corner{position:absolute;width:68px;height:110px;color:var(--gold);opacity:.38;pointer-events:none}
+    .wheat-left{left:3%;top:42px;transform:rotate(-14deg)}
+    .wheat-right{right:3%;top:42px;transform:scaleX(-1) rotate(-14deg)}
+
+    .filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 34px}
+    .filter{border:1px solid #dccbb8;background:var(--paper);padding:10px 22px;border-radius:30px;color:#665144;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
+    .filter.active,.filter:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1140px;margin:auto}
+    .item{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+    .item:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(36,21,15,.08)}
+    .item-img-wrap{width:100%;height:225px;background:#efe4d6;overflow:hidden}
+    .item img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+    .item:hover img{transform:scale(1.04)}
+    .item-info{padding:18px 20px 22px}
+    .item-info .tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-dark);font-weight:700}
+    .item-info h3{font-size:21px;font-weight:600;margin:6px 0 8px;color:var(--ink)}
+    .item-info p{font-size:13px;line-height:1.6;color:var(--muted);margin:0}
+
+    .story{background:#f1e7da;display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .story-img{height:430px;border-radius:6px;overflow:hidden;box-shadow:0 16px 36px rgba(36,21,15,.1);background:#e3d4c2}
+    .story-img img{width:100%;height:100%;object-fit:cover}
+    .story-copy h2{font-size:42px;font-weight:500;line-height:1.12;margin:14px 0}
+    .story-copy p{font-size:14px;line-height:1.85;color:#685549;max-width:490px}
+    .story-points{display:flex;gap:28px;margin-top:28px;padding-top:22px;border-top:1px solid #dfd0be}
+    .story-points strong{font:600 20px "Playfair Display",serif;display:block;color:var(--ink)}
+    .story-points span{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
+
+    .visit{background:#24150f;color:#fff;display:grid;grid-template-columns:1.1fr .9fr;gap:7%;align-items:center}
+    .visit h2{font-size:42px;font-weight:500;margin:12px 0;line-height:1.12}
+    .visit p{color:#d8c8bb;font-size:14px;line-height:1.75}
+    .details{display:grid;gap:18px;margin:26px 0}
+    .detail{display:flex;gap:14px;align-items:flex-start}
+    .detail-icon{width:38px;height:38px;border:1px solid #755c4b;display:grid;place-items:center;color:#d8b982;border-radius:50%;flex-shrink:0;background:rgba(216,185,130,.07)}
+    .detail-icon svg{width:17px;height:17px}
+    .detail b{font-size:13px;display:block;margin-bottom:3px;color:#fff}
+    .detail span{font-size:13px;color:#d8c8bb}
+
+    .social-card{border:1px solid #6b5241;background:rgba(255,255,255,.03);border-radius:6px;padding:34px;position:relative;overflow:hidden}
+    .social-badge{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;margin-bottom:16px}
+    .social-badge img{width:28px;height:28px;object-fit:contain}
+    .social-card .eyebrow{font-size:10px}
+    .social-card h3{font-size:28px;font-weight:500;margin:10px 0}
+    .social-card p{font-size:13.5px;margin:0 0 20px}
+
+    footer{background:#190e0a;color:#bca99a;padding:28px 8%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:11px;letter-spacing:.5px}
+    footer strong{color:#fff;font-family:"Playfair Display",serif;font-size:18px}
+
+    .float-actions{position:fixed;right:20px;bottom:20px;z-index:40;display:grid;gap:12px}
+    .float-actions a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:transform .2s}
+    .float-actions a:hover{transform:scale(1.07)}
+    .float-actions svg{width:24px;height:24px}
+    .wa{background:#25D366}
+    .call{background:#3a271e;border:1px solid #6c5142}
+
+    @media(max-width:860px){
+      header{height:68px;padding:0 5%}
+      nav{gap:13px}
+      nav a:not(.nav-cta){display:none}
+      .hero{grid-template-columns:1fr}
+      .hero-copy{padding:56px 7% 60px;grid-row:2}
+      .hero-photo{min-height:320px;grid-row:1}
+      .menu-grid{grid-template-columns:repeat(2,1fr)}
+      section{padding:64px 6%}
+      .story,.visit{grid-template-columns:1fr}
+      .story-img{height:310px}
+      .wheat-corner{width:48px;height:80px;opacity:.28}
+    }
+    @media(max-width:520px){
+      .brand{font-size:23px}
+      .nav-cta{padding:10px 14px;font-size:10px}
+      .hero-photo{min-height:250px}
+      .hero h1{font-size:38px}
+      .trust{grid-template-columns:1fr;gap:14px}
+      .trust div{border-bottom:1px solid #dfd0bf;padding-bottom:12px}
+      .trust div:last-child{border:0;padding:0}
+      .menu-grid{grid-template-columns:1fr;max-width:400px}
+      .story-points{gap:16px}
+      footer{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Freshly baked happiness · Pure ghee mithai · Made with warmth</div>
+
+  <header>
+    <a class="brand" href="#home">Sweet<span>Mart.</span><small>CAKES · MITHAI · BAKERY</small></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#menu">Our Menu</a>
+      <a href="#about">Our Story</a>
+      <a href="#visit">Visit Us</a>
+      <a class="nav-cta" href="#visit">Get in touch</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" style="padding:0">
+      <div class="hero-copy">
+        <div class="eyebrow">A little sweetness goes a long way</div>
+        <h1>Made to make<br><em>moments sweeter.</em></h1>
+        <p>From rich celebration cakes to traditional pure-ghee mithai and crisp bakery favourites — discover timeless taste at Sweet Mart.</p>
+        <div class="hero-actions">
+          <a class="btn gold" href="#menu">Explore our menu</a>
+          <a class="btn outline" href="#visit">Contact the shop</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80" alt="Signature chocolate celebration cake" fetchpriority="high">
+      </div>
+    </section>
+
+    <div class="trust">
+      <div><strong>Made with care</strong><span>Pure ingredients &amp; daily freshness</span></div>
+      <div><strong>For every occasion</strong><span>Festivals · Birthdays · Gifting</span></div>
+      <div><strong>Sweet memories</strong><span>A classic treat for every craving</span></div>
+    </div>
+
+    <section id="menu">
+      <svg class="wheat-corner wheat-left" viewBox="0 0 64 120" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M32 115V15"/>
+        <ellipse cx="24" cy="24" rx="5" ry="9" transform="rotate(-30 24 24)"/>
+        <ellipse cx="40" cy="24" rx="5" ry="9" transform="rotate(30 40 24)"/>
+        <ellipse cx="23" cy="42" rx="5" ry="9" transform="rotate(-30 23 42)"/>
+        <ellipse cx="41" cy="42" rx="5" ry="9" transform="rotate(30 41 42)"/>
+        <ellipse cx="23" cy="60" rx="5" ry="9" transform="rotate(-30 23 60)"/>
+        <ellipse cx="41" cy="60" rx="5" ry="9" transform="rotate(30 41 60)"/>
+        <ellipse cx="24" cy="78" rx="5" ry="9" transform="rotate(-30 24 78)"/>
+        <ellipse cx="40" cy="78" rx="5" ry="9" transform="rotate(30 40 78)"/>
+      </svg>
+      <svg class="wheat-corner wheat-right" viewBox="0 0 64 120" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M32 115V15"/>
+        <ellipse cx="24" cy="24" rx="5" ry="9" transform="rotate(-30 24 24)"/>
+        <ellipse cx="40" cy="24" rx="5" ry="9" transform="rotate(30 40 24)"/>
+        <ellipse cx="23" cy="42" rx="5" ry="9" transform="rotate(-30 23 42)"/>
+        <ellipse cx="41" cy="42" rx="5" ry="9" transform="rotate(30 41 42)"/>
+        <ellipse cx="23" cy="60" rx="5" ry="9" transform="rotate(-30 23 60)"/>
+        <ellipse cx="41" cy="60" rx="5" ry="9" transform="rotate(30 41 60)"/>
+        <ellipse cx="24" cy="78" rx="5" ry="9" transform="rotate(-30 24 78)"/>
+        <ellipse cx="40" cy="78" rx="5" ry="9" transform="rotate(30 40 78)"/>
+      </svg>
+
+      <div class="section-head">
+        <div class="eyebrow">A taste of Sweet Mart</div>
+        <h2>Something for every craving</h2>
+        <p>Explore our handcrafted cakes, traditional Indian mithai and fresh bakery treats. Reach out to the shop for today's fresh batch and custom orders.</p>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="Menu categories">
+        <button class="filter active" data-filter="all">All Favourites</button>
+        <button class="filter" data-filter="cakes">Cakes</button>
+        <button class="filter" data-filter="mithai">Mithai</button>
+        <button class="filter" data-filter="bakery">Bakery</button>
+      </div>
+
+      <div class="menu-grid">
+        <article class="item" data-category="cakes">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=700&q=80" alt="Belgian Chocolate Truffle Cake" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">Celebration favourite</span>
+            <h3>Chocolate Truffle Cake</h3>
+            <p>Velvety dark chocolate layers crafted to make every celebration memorable.</p>
+          </div>
+        </article>
+
+        <article class="item" data-category="cakes">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80" alt="Fresh Fruit Cream Cake" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">Fresh &amp; delightful</span>
+            <h3>Fresh Fruit Cake</h3>
+            <p>Soft vanilla sponge topped with whipped cream and seasonal fresh fruits.</p>
+          </div>
+        </article>
+
+        <article class="item" data-category="cakes">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=700&q=80" alt="Custom Designer Celebration Cake" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">Made to order</span>
+            <h3>Special Occasion Cake</h3>
+            <p>Custom-designed centrepiece cakes made fresh for birthdays and anniversaries.</p>
+          </div>
+        </article>
+
+        <article class="item" data-category="mithai">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1589119908995-c6837fa14848?auto=format&fit=crop&w=700&q=80" alt="Crispy Saffron Jalebi" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">Hot &amp; crispy classic</span>
+            <h3>Kesar Jalebi</h3>
+            <p>Golden, crisp spirals soaked in fragrant saffron sugar syrup — best enjoyed warm.</p>
+          </div>
+        </article>
+
+        <article class="item" data-category="mithai">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=700&q=80" alt="Traditional Kaju Katli & Pedha" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">Traditional sweet</span>
+            <h3>Kaju Katli &amp; Malai Pedha</h3>
+            <p>Rich cashew barfi and slow-simmered mawa pedhas garnished with pistachio slivers.</p>
+          </div>
+        </article>
+
+        <article class="item" data-category="mithai">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1605197580139-9c4b6f0f6f9a?auto=format&fit=crop&w=700&q=80" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=700&q=80';" alt="Pure Ghee Motichoor Ladoo" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">Festive favourite</span>
+            <h3>Motichoor Ladoo</h3>
+            <p>Melt-in-the-mouth pure ghee boondi ladoos made for auspicious moments.</p>
+          </div>
+        </article>
+
+        <article class="item" data-category="mithai">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80" alt="Assorted Festive Mithai Box" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">Gifting collection</span>
+            <h3>Assorted Mithai</h3>
+            <p>A curated selection of kaju barfi, pedha and festive Indian sweets for family gifting.</p>
+          </div>
+        </article>
+
+        <article class="item" data-category="bakery">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80" alt="Golden Indian Masala Puff & Samosa" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">Warm &amp; flaky</span>
+            <h3>Veg Puff &amp; Khari</h3>
+            <p>Crisp, golden puff pastry with spiced potato filling and flaky tea-time khari.</p>
+          </div>
+        </article>
+
+        <article class="item" data-category="bakery">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80" alt="Freshly Baked Milk Bread & Pav" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">Baked every morning</span>
+            <h3>Fresh Bread &amp; Pav</h3>
+            <p>Soft, pillowy loaves and ladi pav baked fresh every morning for your table.</p>
+          </div>
+        </article>
+
+        <article class="item" data-category="bakery">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=700&q=80" alt="Assorted Bakery Butter Biscuits" loading="lazy">
+          </div>
+          <div class="item-info">
+            <span class="tag">Chai-time companion</span>
+            <h3>Bakery Butter Biscuits</h3>
+            <p>Crunchy jeera, cashew and butter cookies crafted for your evening chai.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="story" id="about">
+      <div class="story-img">
+        <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=800&q=80" alt="Artisan bakery preparation" loading="lazy">
+      </div>
+      <div class="story-copy">
+        <div class="eyebrow">The Sweet Mart feeling</div>
+        <h2>Good food.<br>Beautiful moments.</h2>
+        <p>Every Indian celebration begins with something sweet. Whether it is a birthday cake at midnight, warm jalebis on a Sunday morning, or a festive mithai box for loved ones, Sweet Mart brings authentic taste to your table.</p>
+        <p>Drop by our counter to explore the day's fresh batch or place a custom order for your next occasion.</p>
+        <div class="story-points">
+          <div><strong>Fresh</strong><span>Made daily</span></div>
+          <div><strong>Pure</strong><span>Quality ingredients</span></div>
+          <div><strong>Custom</strong><span>Celebration orders</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div>
+        <div class="eyebrow">We'd love to hear from you</div>
+        <h2>Let's make your<br>next moment sweeter.</h2>
+        <p>Have a question, want to check today's fresh mithai availability, or planning a custom cake? Call or message Sweet Mart directly.</p>
+        <div class="details">
+          <div class="detail">
+            <div class="detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div><b>Visit our shop</b><span>Main Market Road, Near City Chowk</span></div>
+          </div>
+          <div class="detail">
+            <div class="detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div><b>Call us</b><span>+91 98765 43210</span></div>
+          </div>
+          <div class="detail">
+            <div class="detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div><b>Opening hours</b><span>8:00 AM – 10:00 PM (Open all days)</span></div>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn gold" href="https://wa.me/919876543210?text=Hello%20Sweet%20Mart%2C%20I%20would%20like%20to%20enquire." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.273c-.246.693-1.428 1.326-1.984 1.409-.513.077-1.163.109-1.877-.118-.434-.138-.991-.323-1.703-.631-2.996-1.294-4.953-4.311-5.103-4.511-.149-.2-1.218-1.621-1.218-3.092 0-1.471.771-2.194 1.045-2.493.274-.299.598-.374.797-.374.199 0 .399.002.573.01.184.009.43-.07.673.513.249.598.847 2.069.922 2.219.075.15.125.324.025.524-.1.199-.15.324-.299.498-.15.175-.314.39-.449.524-.149.149-.305.311-.131.61.174.299.774 1.277 1.662 2.069 1.142 1.018 2.104 1.334 2.403 1.483.299.15.474.125.648-.075.175-.199.748-.872.947-1.171.2-.299.399-.249.673-.15.274.1 1.744.822 2.043.972.299.15.498.224.573.349.075.125.075.723-.171 1.416z"/></svg>
+            WhatsApp the shop
+          </a>
+          <a class="btn outline" href="tel:+919876543210">Call now</a>
+        </div>
+      </div>
+
+      <div class="social-card">
+        <div class="social-badge" aria-hidden="true">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Instagram_icon.png/240px-Instagram_icon.png" alt="Instagram Logo">
+        </div>
+        <div class="eyebrow">Stay a little sweeter</div>
+        <h3>Follow us on Instagram.</h3>
+        <p>See daily fresh batches, custom cake designs and festive mithai updates from Sweet Mart.</p>
+        <a class="btn gold" href="https://www.instagram.com/vishwadip_tayade__19?gwpx=Z292OWEyZ2gwZjJj" target="_blank" rel="noopener">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Instagram_icon.png/240px-Instagram_icon.png" alt="" aria-hidden="true">
+          Visit Instagram
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>Sweet Mart.</strong><br>CAKES · MITHAI · BAKERY</div>
+    <div>Made for sweet moments. © <span id="year"></span> Sweet Mart</div>
+    <div><a href="#home">Back to top ↑</a></div>
+  </footer>
+
+  <div class="float-actions">
+    <a class="wa" href="https://wa.me/919876543210?text=Hello%20Sweet%20Mart" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.273c-.246.693-1.428 1.326-1.984 1.409-.513.077-1.163.109-1.877-.118-.434-.138-.991-.323-1.703-.631-2.996-1.294-4.953-4.311-5.103-4.511-.149-.2-1.218-1.621-1.218-3.092 0-1.471.771-2.194 1.045-2.493.274-.299.598-.374.797-.374.199 0 .399.002.573.01.184.009.43-.07.673.513.249.598.847 2.069.922 2.219.075.15.125.324.025.524-.1.199-.15.324-.299.498-.15.175-.314.39-.449.524-.149.149-.305.311-.131.61.174.299.774 1.277 1.662 2.069 1.142 1.018 2.104 1.334 2.403 1.483.299.15.474.125.648-.075.175-.199.748-.872.947-1.171.2-.299.399-.249.673-.15.274.1 1.744.822 2.043.972.299.15.498.224.573.349.075.125.075.723-.171 1.416z"/></svg>
+    </a>
+    <a class="call" href="tel:+919876543210" aria-label="Call Sweet Mart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+  </div>
+
+  <script>
+    const filters = document.querySelectorAll('.filter');
+    const items = document.querySelectorAll('.item');
+    filters.forEach(button => button.addEventListener('click', () => {
+      filters.forEach(x => x.classList.remove('active'));
+      button.classList.add('active');
+      const selected = button.dataset.filter;
+      items.forEach(item => {
+        item.style.display = (selected === 'all' || item.dataset.category === selected) ? '' : 'none';
+      });
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
